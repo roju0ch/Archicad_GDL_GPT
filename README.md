@@ -3,7 +3,7 @@
 ## Entwicklungswege
 - **macOS:** Finder-Schnellaktion für die lokale, versionsgerechte XML/GSM-Konvertierung (Anleitung unten).
 - **Linux Mint:** Originaler LP_XMLConverter 29 unter Wine, ohne installiertes Archicad. [Vollständiger Linux- und Oberflächenworkflow](docs/Linux_Oberflaechen_Workflow.md).
-- **Oberflächen:** Native GSM-Katalogelemente mit Cineware-Materialdefinitionen; fotografische und prozedurale Materialien gemäss [Entwicklungsrichtlinien V1.1](ROJU_GDL_Entwicklungsrichtlinien.md).
+- **Oberflächen:** Native GSM-Katalogelemente mit Cineware-Materialdefinitionen; fotografische und prozedurale Materialien gemäss [Entwicklungsrichtlinien V1.2](ROJU_GDL_Entwicklungsrichtlinien.md).
 
 ## Einmalig einrichten
 1. ZIP entpacken. `ROJU_GDL_Konverter.sh` mit TextEdit im Nur-Text-Modus öffnen und den gesamten Inhalt kopieren (Cmd+A, Cmd+C).
@@ -23,11 +23,12 @@
 - Bei Fehler: Cmd+V in den Chat, um das automatisch kopierte Protokoll zu senden. macOS kann beim ersten Start Zugriffsrechte für Dateien/Ordner abfragen.
 - GSM im Bibliothekenmanager ersetzen und neu laden. Bei einer bereits eingebetteten Bibliothek wird die eingebettete Kopie NICHT durch die Konvertierung im Downloadordner aktualisiert. Keine doppelte GUID in derselben Bibliothek laden.
 
-## Projektgrundlage
-`ROJU_GDL_Entwicklungsrichtlinien.md` in den ChatGPT-Projektdateien hinterlegen und als Arbeitsgrundlage verwenden. Keine zusätzliche App, kein Codex, kein MCP, kein laufender Dienst erforderlich.
+## ChatGPT-Projekt einrichten und aktualisieren
+1. Die kompakte [ROJU_GDL_Projektanweisung.md](ROJU_GDL_Projektanweisung.md) vollständig in die Projektanweisung kopieren (deutlich unter 8'000 Zeichen).
+2. Die aktuelle [ROJU_GDL_Entwicklungsrichtlinien.md](ROJU_GDL_Entwicklungsrichtlinien.md) unter exakt diesem Dateinamen in den Projektdateien hinterlegen; alte Fassungen dort ersetzen, um Widersprüche zu vermeiden.
+3. Bei Bedarf den [Linux- und Oberflächenworkflow](docs/Linux_Oberflaechen_Workflow.md) zusätzlich als Projektdatei hinterlegen und rechtmässig bezogene Originalreferenzen lokal bereithalten.
 
-## Projektanweisung
-[ROJU_GDL_Projektanweisung.md](ROJU_GDL_Projektanweisung.md) in die Projektanweisung des ChatGPT-Projekts kopieren.
+Die Projektanweisung enthält nur Grundregeln. Technische Erkenntnisse werden in den Entwicklungsrichtlinien und den Workflow-Dokumenten fortgeschrieben. GitHub ist die zentrale versionierte Ablage; ChatGPT-Projektdateien und Projekteinstellungen müssen separat aktualisiert werden. Keine zusätzliche App, kein Codex, kein MCP und kein laufender Dienst für die lokale Konvertierung erforderlich.
 
 ## Teststand
 Bash-Syntax und Dateiverarbeitung unter Linux mit einem simulierten Converter getestet: XML/GSM-Richtung, Versionssuffix, vorhandene Zieldatei sichern, Fehler trotz partieller Ausgabe, bestehende Zieldatei erhalten, Grossbuchstaben bei Dateiendungen, mehrere Dateien, Leerzeichen in Pfaden und Aufräumen der temporären Ordner. macOS-Automator, AppleScript-Dialoge und echter LP_XMLConverter wurden in dieser Umgebung nicht ausgeführt. Der erste Test sollte mit einer Kopie der zuletzt funktionierenden Tür erfolgen.
