@@ -1,5 +1,5 @@
 # ROJU – GDL-Entwicklungsrichtlinien
-Stand: 09.12.2026 | Version 1.0 | Projekt «ArchiCAD 27 GDL erstellung»
+Stand: 11.12.2026 | Version 1.1 | Projekt «ArchiCAD 27 GDL erstellung»
 
 ## Zweck und Arbeitsweise
 Diese Datei als dauerhafte Projektgrundlage für die KI-gestützte Entwicklung eigener ArchiCAD-Bibliothekselemente verwenden. Sie ist keine installierte ChatGPT-Skill-Erweiterung und gewährt keinen Zugriff auf lokale Programme.
@@ -39,9 +39,30 @@ Diese Datei als dauerhafte Projektgrundlage für die KI-gestützte Entwicklung e
 4. In ArchiCAD: Skriptprüfung, Vorschau, tatsächliche Wandplatzierung, Grundriss, Schnitt, Ansicht, 3D, Baustoffe, Lichtmass, Spiegelung, 2D-/3D-Winkel und passive assoziative Bemassungen. Bei Fehlern genaue Meldung und Screenshot an ChatGPT übergeben.
 5. Erst nach erfolgreicher praktischer Prüfung Revision als funktionierend kennzeichnen.
 
+## Native Oberflächenentwicklung (GSM)
+
+- Ziel ist ein eigenständiger ROJU-Oberflächenkatalog mit nativen Oberflächen-GSM statt ausschliesslich Attribut-XML. AC27 bleibt primär, AC29 und Redshift sind gesondert zu prüfen.
+- Referenzbasis: originale, lokal konvertierte AC27-Oberflächen. Am 11.12.2026 wurden 851 XML-Dateien auf Wohlgeformtheit geprüft; 594 enthalten DEFINE MATERIAL und ADDITIONAL_DATA im Master-Script. Oberflächen-Ancestry aus einem passenden Original-Template übernehmen, MainGUID für jede neue unabhängige Oberfläche neu erzeugen.
+- Rendering-Parameter liegen in den Materialdefinitionen (`Script_1D`, `DEFINE MATERIAL ... ADDITIONAL_DATA`). Beispielgruppen: `C4D_ChCol_*`, `C4D_ChSize_*`, `C4D_ChBum_*`, `C4D_ChNor_*`, `C4D_ChDis_*`, `C4D_RLROS_*`, `C4D_RLFresnel_*`, `C4D_ShImage_*`. Indexierte Shader- und Reflexionsebenen konsistent verknüpfen. Datentyp, Einheit, Wertebereich und unterstützte Shader anhand der offiziellen Dokumentation und konkreter Referenzen prüfen; nicht alle Schlüssel sind abschliessend dokumentiert.
+- Prozedurale Materialien (z.B. Verputz) und fotografische Materialien (z.B. Holz, Naturstein) sowie Mischformen vorsehen. Bei Fotos reale Referenzabmessungen erfragen, Perspektive und Beleuchtung korrigieren, nahtlose Texturen erzeugen. Albedo, Bump, Normal, Displacement, Roughness, Reflexion und Alpha nur nach Materialbedarf; aus einem Foto abgeleitete physikalische Werte als Schätzungen kennzeichnen.
+- Normales 3D-Fenster, Cineware, vektorielle Oberflächenschraffuren und Texturmassstab getrennt berücksichtigen. Oberflächen sind keine Baustoffattribute. Namenskonvention ROJU, eindeutige Texturnamen und Schraffurnamen. `DEFINE TEXTURE`, `FILE_DEPENDENCE` und Shader-Bildreferenzen aufeinander abstimmen. Vorschau-Picture ist nicht die Materialtextur.
+- Externe Texturen mit ausliefern; bei mehreren Ressourcen Ordner oder LCF anstreben. Einbettung erst nach Nachweis behaupten. Keine ungeklärten Abhängigkeiten zu Standardkatalogen. Nutzungsrechte und Attribution prüfen; keine Originalbibliotheken ungeprüft weiterverteilen.
+- Binärsektionen wie Picture und Keywords gemäss Originalstruktur mit CDATA kapseln, Längen und Bilddaten prüfen. V0.1 scheiterte an fehlendem CDATA in Picture; V0.2 korrigierte beide Sektionen.
+- Vollständige versionierte XML (bei Bedarf ZIP mit Ressourcen) liefern. Teststatus: `ROJU_Verputz_Test_v02` wurde unter Linux/Wine mit LP_XMLConverter 29 erfolgreich XML→GSM→XML konvertiert. Semantischer Rundlaufvergleich, Skriptprüfung und tatsächlicher AC27/29-Katalogimport/Rendering stehen aus. V0.2 ist konvertierbar, aber nicht für den produktiven Einsatz freigegeben.
+- Mindestprüfung: XML, GUID, Ancestry, CDATA, Shader-Referenzen, plausible Materialwerte, vorhandene Texturen/Schraffuren, semantischer Rundlauf. Danach in Zielversion Import, Bibliotheksbericht, 3D, Ansichten, Massstab, Cineware und ggf. Redshift mit/ohne Standardkatalog praktisch prüfen.
+
+## Linux-Konvertierungsworkflow
+
+- Linux Mint + Wine + offizieller LP_XMLConverter 29.0.0 Build 3000 WIN64: Programmstart, LCF-Extraktion, GSM→XML und experimenteller XML→GSM→XML-Rundlauf sind am 11.12.2026 durch Nutzerprotokolle bestätigt.
+- Reproduzierbare Installation, Originalkatalog-Beschaffung mittels Dade/CookFS, Downloadlinks, Konvertierungsbefehle und Fehlerbehebung: [Linux- und Oberflächenworkflow](docs/Linux_Oberflaechen_Workflow.md).
+- Der Kompatibilitätsparameter 27 betrifft die XML-Ausgabe und ist keine Garantie für AC27-GSM. Für verbindliche AC27-Auslieferung weiterhin AC27-Converter verwenden. Wine ist keine hier bestätigte offizielle Zielplattform.
+- GDL-Prüfoptionen sind verfügbar, aber noch nicht erprobt. Erfolgreiche Konvertierung, semantischer Rundlauf, GDL-Ausführung und praktische Archicad-Prüfung getrennt protokollieren. ChatGPT erhält durch diesen Workflow keinen direkten Zugriff auf lokale Programme.
+
 ## Offizielle Referenzen
 - GDL Center: https://gdl.graphisoft.com/
 - LP_XMLConverter: https://gdl.graphisoft.com/tips-and-tricks/how-to-use-the-lp_xmlconverter-tool/
 - Bibliothekselement-Format: https://gdl.graphisoft.com/gdl-style-guide/library-part-format/
 - AC29 GDL-Änderungen: https://gdl.graphisoft.com/new-features-guide/new-gdl-features-in-archicad-29/
 - Bibliothekspakete ab AC28: https://gdl.graphisoft.com/tips-and-tricks/library-file-format-changes-for-library-packages/
+- Eigene Oberflächenkataloge: https://gdl.graphisoft.com/tips-and-tricks/how-to-create-a-custom-surface-catalog/
+- Cineware-Parameter: https://gdl.graphisoft.com/gdl_other_docs/surfaces/

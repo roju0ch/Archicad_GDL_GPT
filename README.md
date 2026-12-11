@@ -1,4 +1,9 @@
-# ROJU GDL-Konverter – Finder-Schnellaktion
+# ROJU GDL – Bibliothekselemente und Oberflächen
+
+## Entwicklungswege
+- **macOS:** Finder-Schnellaktion für die lokale, versionsgerechte XML/GSM-Konvertierung (Anleitung unten).
+- **Linux Mint:** Originaler LP_XMLConverter 29 unter Wine, ohne installiertes Archicad. [Vollständiger Linux- und Oberflächenworkflow](docs/Linux_Oberflaechen_Workflow.md).
+- **Oberflächen:** Native GSM-Katalogelemente mit Cineware-Materialdefinitionen; fotografische und prozedurale Materialien gemäss [Entwicklungsrichtlinien V1.1](ROJU_GDL_Entwicklungsrichtlinien.md).
 
 ## Einmalig einrichten
 1. ZIP entpacken. `ROJU_GDL_Konverter.sh` mit TextEdit im Nur-Text-Modus öffnen und den gesamten Inhalt kopieren (Cmd+A, Cmd+C).
@@ -22,10 +27,13 @@
 `ROJU_GDL_Entwicklungsrichtlinien.md` in den ChatGPT-Projektdateien hinterlegen und als Arbeitsgrundlage verwenden. Keine zusätzliche App, kein Codex, kein MCP, kein laufender Dienst erforderlich.
 
 ## Projektanweisung
-In erstelltest Projekt bei Anweisung rein kopieren 
+[ROJU_GDL_Projektanweisung.md](ROJU_GDL_Projektanweisung.md) in die Projektanweisung des ChatGPT-Projekts kopieren.
 
 ## Teststand
 Bash-Syntax und Dateiverarbeitung unter Linux mit einem simulierten Converter getestet: XML/GSM-Richtung, Versionssuffix, vorhandene Zieldatei sichern, Fehler trotz partieller Ausgabe, bestehende Zieldatei erhalten, Grossbuchstaben bei Dateiendungen, mehrere Dateien, Leerzeichen in Pfaden und Aufräumen der temporären Ordner. macOS-Automator, AppleScript-Dialoge und echter LP_XMLConverter wurden in dieser Umgebung nicht ausgeführt. Der erste Test sollte mit einer Kopie der zuletzt funktionierenden Tür erfolgen.
+
+### Linux und Oberflächen – 11.12.2026
+Der originale AC29-Converter (Build 3000 WIN64) wurde unter Wine erfolgreich gestartet. Der AC27-Oberflächenkatalog wurde aus dem originalen GER-Bibliothekenupdate mittels Dade extrahiert, mit dem Converter entpackt und in XML überführt. Der eigene Verputz-Prototyp V0.2 wurde erfolgreich XML → GSM → XML konvertiert (Exit-Code 0). Semantischer Rundlaufvergleich, GDL-Skriptprüfung und praktischer Archicad-/Rendering-Test stehen aus. AC27-GSM-Kompatibilität des AC29-Converters ist nicht bestätigt. Originale Graphisoft-Daten und Converter werden nicht mitgeliefert.
 
 Offizielle Quellen:
 - Apple: https://support.apple.com/de-de/guide/automator/aut73234890a/2.10/mac/15.0
