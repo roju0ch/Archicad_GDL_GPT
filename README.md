@@ -163,7 +163,9 @@ Die GSM in `Downloads` ablegen und diesen Block ausführen. Der Dateiname muss a
 
 `-compatibility 27` betrifft nur den XML-Export. Für eine Rundlaufprüfung die exportierte XML zusammen mit der ursprünglichen XML an ChatGPT übergeben. Für Elemente mit externen Bildern sind zusätzlich die Ressourcen und gegebenenfalls die `-img`-Option zu berücksichtigen.
 
-### Verwendung in Archicad (beide Betriebssysteme)
+### Parametrische GDL-Bibliothekselemente und native Oberflächen (GSM) in Archicad laden (beide Betriebssysteme)
+
+GDL (Geometric Description Language) bezeichnet die Programmiersprache; `.gsm` ist das übliche native Dateiformat sowohl für vollständige parametrische GDL-Objekte als auch für Oberflächen-Bibliothekselemente. `.xml` dient hier als bearbeitbare Quelle. Separate `.gdl`-Skriptdateien (z.B. `MASTER_GDL` für Attributdefinitionen) sind kein gleichwertiger Ersatz für ein vollständiges parametrisches Objekt. Sie werden bei Bedarf als spezielle Bibliotheksressourcen verwendet. Siehe [Graphisoft – Library part format](https://gdl.graphisoft.com/gdl-style-guide/library-part-format/).
 
 Für Archicad 27 die mit dem passenden Converter erzeugten GSM-Dateien samt benötigten Ressourcen über den Bibliothekenmanager laden (z.B. eine eigene verknüpfte Bibliothek oder eingebettete Bibliothek). Bei neuen Versionen bestehende Kopien mit derselben MainGUID ersetzen, nicht doppelt laden. Bei Archicad 28/29 die jeweilige Bibliotheksumgebung und Kompatibilität berücksichtigen.
 
