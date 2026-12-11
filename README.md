@@ -1,14 +1,37 @@
-# ROJU GDL – Bibliothekselemente und Oberflächen
+# ROJU GDL – Parametrische Archicad-Bibliothekselemente und Oberflächen
+
+Dieses Projekt ermöglicht die KI-gestützte Entwicklung eigener, in Archicad ladbarer Bibliothekselemente mit GDL (Geometric Description Language). Im Mittelpunkt stehen frei konfigurierbare Fenster, Türen, Möbel, Bauteile und andere Architekturobjekte. Hinzu kommt die Entwicklung nativer Oberflächenmaterialien mit detailliert parametrierten Material- und Rendering-Einstellungen. Beide Entwicklungsbereiche gehören zum regulären ROJU-Workflow.
+
+## Was lässt sich entwickeln?
+
+| Parametrische GDL-Objekte | Native Oberflächenmaterialien |
+| --- | --- |
+| Fenster, Türen, Möbel, Einrichtungsobjekte, Sonderbauteile und weitere Bibliothekselemente | Beton, Holz, Naturstein, Verputz, Metall und andere Materialien |
+| Einstellbare Abmessungen, Varianten, Baustoffe, Öffnungsrichtungen und weitere objektspezifische Parameter | Einstellbare Farbe, Texturmassstab, Relief, Reflexion, Rauigkeit und weitere materialspezifische Einstellungen |
+| Parametrische 2D-Symbole, 3D-Geometrie, Fangpunkte, Schnitte, Ansichten und BIM-Auswertungen je nach Objekttyp | Fotografische oder prozedurale Texturen, vektorielle Oberflächenschraffuren und Cineware-Rendering; Redshift gesondert prüfen |
+| Verwendung als ladbares, platzierbares GDL-Element mit passendem Subtyp und Einstellungsdialog | Verwendung als natives Oberflächen-Katalogelement, aus dem Archicad ein Oberflächenattribut anlegt |
+
+Die Möglichkeiten hängen vom konkreten GDL-Subtyp, der Zielversion und dem praktischen Test ab. Oberflächenparameter sind Material-/Rendering-Einstellungen, nicht notwendigerweise dieselben frei editierbaren GDL-Objektparameter wie bei Fenstern oder Türen.
+
+## Gemeinsamer Entwicklungsworkflow
+
+1. Anforderungen an das parametrische Objekt oder die Oberfläche im ChatGPT-Projekt beschreiben und abstimmen.
+2. ChatGPT erstellt vollständige, versionierte Bibliothekselement-XML mit GDL-Skripten, Parametern und erforderlichen Ressourcen. Bei Revisionen die letzte funktionierende Quelle verwenden.
+3. Lokal mit dem offiziellen LP_XMLConverter von Graphisoft XML in GSM konvertieren. GSM ist das native Bibliothekselement-Dateiformat für beide Entwicklungsbereiche, nicht bloss für Oberflächen. XML bleibt das bearbeitbare Quellformat.
+4. GSM und zugehörige Ressourcen in Archicad laden. GDL-Objekte über das passende Werkzeug platzieren; Oberflächen über den Oberflächenkatalog als Attribute übernehmen.
+5. Parameter, Geometrie, Darstellung und Auswertung bzw. Material und Rendering in der Zielversion praktisch prüfen. Bei Anpassungen XML überarbeiten und erneut konvertieren.
+
+Primäre Zielversion ist Archicad 27; Archicad 29 und nachfolgende Versionen werden nach Möglichkeit berücksichtigt. Die Konvertierung allein garantiert weder die praktische Funktion noch die Abwärtskompatibilität.
 
 ## Schnellstart: Was wird benötigt?
 
-ROJU ist keine separate Archicad-Erweiterung, sondern ein Arbeitsablauf: ChatGPT entwickelt die XML-Quelldateien; der offizielle LP_XMLConverter von Graphisoft erzeugt daraus native GSM-Bibliothekselemente. Archicad dient anschliessend zur Verwendung und praktischen Kontrolle der Elemente.
+ROJU ist keine separate Archicad-Erweiterung, sondern ein Arbeitsablauf für beide Entwicklungsbereiche. ChatGPT entwickelt die GDL/XML-Quelldateien; der offizielle LP_XMLConverter erzeugt native GSM-Bibliothekselemente. Archicad dient anschliessend zur Verwendung und praktischen Kontrolle.
 
 | Bestandteil | Aufgabe | Erforderlich? |
 | --- | --- | --- |
 | ChatGPT-Projekt | Entwicklung und technische Arbeitsgrundlage | Ja, für diesen KI-Workflow |
 | LP_XMLConverter | XML ↔ GSM umwandeln | Ja, für die Konvertierung |
-| Archicad | GSM laden und praktisch prüfen | Erst für den Praxistest bzw. die Nutzung |
+| Archicad | Parametrische GDL-Objekte und Oberflächen laden, verwenden und praktisch prüfen | Erst für den Praxistest bzw. die Nutzung |
 | GitHub / dieses Repository | Anleitungen und aktuelle ROJU-Grundlagen beziehen | Kein GitHub-Konto nötig zum Lesen/Herunterladen |
 | Wine | Windows-Converter unter Linux ausführen | Nur für den hier beschriebenen Linux-Weg |
 
@@ -20,10 +43,10 @@ Oben auf der [Repository-Startseite](https://github.com/roju0ch/Archicad_GDL_GPT
 
 Alternativ lassen sich die benötigten Markdown-Dateien einzeln über die Dateiansicht auf GitHub und deren Raw-/Download-Funktion herunterladen.
 
-## Entwicklungswege
+## Lokale Konvertierungswege für GDL-Objekte und Oberflächen
 - **macOS:** Finder-Schnellaktion für die lokale, versionsgerechte XML/GSM-Konvertierung (Anleitung unten).
 - **Linux Mint:** Originaler LP_XMLConverter 29 unter Wine, ohne installiertes Archicad. [Vollständiger Linux- und Oberflächenworkflow](docs/Linux_Oberflaechen_Workflow.md).
-- **Oberflächen:** Native GSM-Katalogelemente mit Cineware-Materialdefinitionen; fotografische und prozedurale Materialien gemäss [Entwicklungsrichtlinien V1.2](ROJU_GDL_Entwicklungsrichtlinien.md).
+- **Gemeinsame Entwicklungsgrundlage:** [Entwicklungsrichtlinien V1.2](ROJU_GDL_Entwicklungsrichtlinien.md) für parametrische Objekte (Fenster, Türen usw.) und native Oberflächen.
 
 ## macOS: Finder-Schnellaktion einmalig einrichten
 1. ZIP entpacken. `ROJU_GDL_Konverter.sh` mit TextEdit im Nur-Text-Modus öffnen und den gesamten Inhalt kopieren (Cmd+A, Cmd+C).
@@ -34,6 +57,8 @@ Alternativ lassen sich die benötigten Markdown-Dateien einzeln über die Dateia
 6. Cmd+S, Name `ROJU – GDL konvertieren`. Fertig. Falls nicht im Finder sichtbar: Rechtsklick > Schnellaktionen > Anpassen bzw. Finder-Erweiterungen in den Systemeinstellungen aktivieren.
 
 ## macOS: im Alltag verwenden
+Die Schnellaktion konvertiert die XML/GSM-Dateien beider Entwicklungsbereiche. Die folgenden Beispiele verwenden eine parametrische Tür.
+
 - Rechtsklick auf `ROJU_Tuer_27_v07.xml` > Schnellaktionen > ROJU – GDL konvertieren. Ausgabe: `ROJU_Tuer_27.gsm` im selben Ordner. Bei XML -> GSM wird ein abschliessendes `_v` mit Ziffern entfernt, damit der Bibliothekselementname stabil bleibt. Bei Bedarf im Skript `STRIP_VERSION_SUFFIX=0` einstellen.
 - Bei GSM-Dateien erfolgt die umgekehrte Konvertierung in eine XML-Datei mit gleichem Basisnamen. Eingebettete Bilder bleiben standardmässig im XML; separat ausgelagerte Bildressourcen (`-img`) werden von dieser Schnellaktion nicht speziell verwaltet. Sie ist für einzelne, selbständige Bibliothekselemente gedacht.
 - Bei mehreren installierten Convertern Zielversion auswählen. Für AC27 den AC27-Converter verwenden. Die Standardinstallation im Ordner `/Applications/GRAPHISOFT/Archicad 27` wird erkannt. Kein Converter wird mitgeliefert.
@@ -45,7 +70,7 @@ Alternativ lassen sich die benötigten Markdown-Dateien einzeln über die Dateia
 
 ## Linux Mint: einmalig einrichten
 
-Dieser Weg wurde unter Linux Mint auf einem x86-64-Rechner mit Wine und LP_XMLConverter 29.0.0 Build 3000 WIN64 erprobt. Eine installierte Archicad-Version ist dafür nicht notwendig. Auf anderen Distributionen können Paketnamen und Wine-Einrichtung abweichen; ARM-Systeme sind nicht getestet.
+Die Installation gilt für parametrische GDL-Objekte und native Oberflächen gleichermassen. Dieser Weg wurde unter Linux Mint auf einem x86-64-Rechner mit Wine und LP_XMLConverter 29.0.0 Build 3000 WIN64 erprobt. Eine installierte Archicad-Version ist dafür nicht notwendig. Auf anderen Distributionen können Paketnamen und Wine-Einrichtung abweichen; ARM-Systeme sind nicht getestet.
 
 **Wichtig zur Zielversion:** Für produktive AC27-GSM ist der AC27-Converter erforderlich. Der nachfolgend öffentlich erhältliche AC29-Converter eignet sich für Analyse, Rundlaufprüfung und AC29-Konvertierung. Seine GSM-Ausgaben sind nicht als AC27-kompatibel bestätigt. Wer unter Linux für AC27 arbeitet, kann die XML vorbereiten und prüfen und die definitive GSM mit dem AC27-Converter auf einem geeigneten Rechner erzeugen. Linux/Wine ist hier ein erprobter technischer Weg, keine bestätigte offizielle Graphisoft-Zielplattform.
 
@@ -88,7 +113,7 @@ Damit ist die normale Linux-Konvertierungsumgebung eingerichtet. Die grosse Arch
 
 ## Linux Mint: im Alltag verwenden
 
-### XML → GSM (Bibliothekselement erzeugen)
+### XML → GSM (parametrisches GDL-Objekt oder Oberflächen-Bibliothekselement erzeugen)
 
 1. Die von ChatGPT gelieferte XML-Datei in `Downloads` speichern. Bei einer ZIP-Lieferung zuerst über den Dateimanager entpacken und die XML samt benötigten Ressourcen beisammen lassen.
 2. Im Terminal den folgenden Block ausführen. Auf die Frage nach der Quelldatei den tatsächlichen Dateinamen **inklusive .xml** eingeben (z.B. `ROJU_Tuer_27_v07.xml`).
@@ -138,6 +163,16 @@ Die GSM in `Downloads` ablegen und diesen Block ausführen. Der Dateiname muss a
 
 `-compatibility 27` betrifft nur den XML-Export. Für eine Rundlaufprüfung die exportierte XML zusammen mit der ursprünglichen XML an ChatGPT übergeben. Für Elemente mit externen Bildern sind zusätzlich die Ressourcen und gegebenenfalls die `-img`-Option zu berücksichtigen.
 
+### Verwendung in Archicad (beide Betriebssysteme)
+
+Für Archicad 27 die mit dem passenden Converter erzeugten GSM-Dateien samt benötigten Ressourcen über den Bibliothekenmanager laden (z.B. eine eigene verknüpfte Bibliothek oder eingebettete Bibliothek). Bei neuen Versionen bestehende Kopien mit derselben MainGUID ersetzen, nicht doppelt laden. Bei Archicad 28/29 die jeweilige Bibliotheksumgebung und Kompatibilität berücksichtigen.
+
+- **Fenster/Türen:** Im passenden Archicad-Werkzeug das eigene Bibliothekselement auswählen, in den Einstellungen die vorgesehenen Parameter bearbeiten und in einer Wand platzieren. Öffnungsgeometrie, Grundriss, Schnitt, Ansicht und 3D prüfen.
+- **Objekte:** Im Objekt-Werkzeug das eigene Bibliothekselement auswählen und platzieren. Abmessungen, Varianten, Fangpunkte und BIM-Auswertung entsprechend dem konkreten Element kontrollieren.
+- **Oberflächen:** Unter Optionen → Element-Attribute → Oberflächenmaterialien eine Oberfläche aus dem geladenen Katalog hinzufügen (Bezeichnungen variieren je nach Version). Texturressourcen, Schraffur, Materialmassstab und Rendering kontrollieren. Eine Oberflächen-GSM ist kein gewöhnliches platzierbares Objekt.
+
+Die genaue Bedienung hängt von Subtyp und Archicad-Version ab. Die Oberflächen- und Objektfunktionen müssen nach der Konvertierung jeweils in Archicad getestet werden.
+
 ### Optional: Originalen Oberflächenkatalog beschaffen
 
 Nur wenn Originaloberflächen als Entwicklungsreferenz benötigt werden, zusätzlich die Anleitung [Linux-Konvertierung und Oberflächenentwicklung](docs/Linux_Oberflaechen_Workflow.md) befolgen. Sie erklärt die Beschaffung des AC27-GER-Bibliotheksupdates, die Extraktion mittels 7-Zip und Dade, LCF-Entpackung und die Konvertierung des Referenzkatalogs. Für die tägliche Einzelkonvertierung ist das nicht erforderlich.
@@ -169,9 +204,9 @@ Im geöffneten Projekt den Bereich für Dateien/Quellen öffnen, **Dateien hinzu
 | --- | --- | --- |
 | [ROJU_GDL_Projektanweisung.md](ROJU_GDL_Projektanweisung.md) | Text in Projekteinstellungen → Hinweise/Anweisungen kopieren | Verbindlich |
 | [ROJU_GDL_Entwicklungsrichtlinien.md](ROJU_GDL_Entwicklungsrichtlinien.md) | Projektdateien / Quellen (als Markdown-Datei) | Verbindlich |
-| [Linux_Oberflaechen_Workflow.md](docs/Linux_Oberflaechen_Workflow.md) | Projektdateien / Quellen | Empfohlen für Linux- und Oberflächenentwicklung |
+| [Linux_Oberflaechen_Workflow.md](docs/Linux_Oberflaechen_Workflow.md) | Projektdateien / Quellen | Empfohlen für Linux-Konvertierung und Oberflächenreferenzen |
 | Letzte praktisch funktionierende ROJU-XML und zugehörige Ressourcen | Projektdateien oder aktueller Entwicklungs-Chat | Bei Revisionen erforderlich |
-| Rechtmässig bezogene Originalreferenzen (ausgewählte XML, ggf. Texturen) | Bei Bedarf im Entwicklungs-Chat bzw. Projekt | Optional für neue Entwicklungen |
+| Rechtmässig bezogene Originalreferenzen (GDL-Objekte, Fenster, Türen, Oberflächen-XML und ggf. Texturen) | Bei Bedarf im Entwicklungs-Chat bzw. Projekt | Optional für neue Entwicklungen |
 | [ROJU_GDL_Konverter.sh](ROJU_GDL_Konverter.sh) | Lokal in Automator (macOS), nicht in die ChatGPT-Projektanweisung | Nur macOS-Schnellaktion |
 | LP_XMLConverter, Wine, LCF- und Installationsarchive | Lokal auf dem Rechner | Nicht als ChatGPT-Projektdateien nötig |
 
@@ -181,13 +216,19 @@ Originaldaten und Texturen nur hochladen, wenn die Nutzungsrechte dies erlauben.
 
 Einen neuen Chat **innerhalb des Projekts** starten und beispielsweise schreiben:
 
-> Lies die ROJU_GDL_Entwicklungsrichtlinien.md aus den Projektdateien. Nenne mir deren Versionsnummer, die primäre Archicad-Zielversion, das Zielformat für Oberflächen und die erforderlichen Qualitätssicherungsstufen.
+> Lies die ROJU_GDL_Entwicklungsrichtlinien.md aus den Projektdateien. Nenne mir deren Versionsnummer, die primäre Archicad-Zielversion, die beiden Entwicklungsbereiche, das gemeinsame Quell- und Zielformat sowie die erforderlichen Qualitätssicherungsstufen.
 
-Erwartet werden die aktuelle Richtlinienversion (derzeit V1.2), Archicad 27, native Oberflächen-GSM sowie getrennte Angaben zu XML-/Logikprüfung, Konvertierung, GDL-Ausführung und praktischer Archicad-Prüfung. Falls die Datei nicht gelesen werden kann, ihren Namen und den Upload im Projekt kontrollieren. Diese Kontrolle ersetzt keinen Konvertierungs- oder Archicad-Test.
+Erwartet werden die aktuelle Richtlinienversion (derzeit V1.2), Archicad 27, parametrische GDL-Objekte und native Oberflächenmaterialien, XML als Quelle und GSM als natives Zielformat für beide Bereiche sowie getrennte Angaben zu XML-/Logikprüfung, Konvertierung, GDL-Ausführung und praktischer Archicad-Prüfung. Falls die Datei nicht gelesen werden kann, ihren Namen und den Upload im Projekt kontrollieren. Diese Kontrolle ersetzt keinen Konvertierungs- oder Archicad-Test.
 
 ### 5. Mit der Entwicklung beginnen
 
-Im Projektchat das gewünschte Bibliothekselement beschreiben oder bei Oberflächen ein Materialfoto mit realem Referenzmass bereitstellen. Bei Revisionen die letzte funktionierende XML beifügen. Nach Abstimmung liefert ChatGPT die vollständige versionierte XML und gegebenenfalls Ressourcen als Download. Lokal konvertieren, bei Fehlern Protokoll zurückmelden, anschliessend in der passenden Archicad-Version laden und praktisch prüfen.
+Im Projektchat mit einem der beiden Entwicklungsbereiche beginnen:
+
+**Beispiel GDL-Objekt:** «Entwickle eine parametrische Tür für Archicad 27 mit einstellbarer Lichtbreite, Lichthöhe, Seitenteil und optionalem Oberlicht. Verwende einen nativen Tür-Subtyp, getrennte 2D-/3D-Öffnungswinkel und geeignete Fangpunkte.» Alternativ ein Fenster, Möbel oder Sonderbauteil mit dessen Anforderungen beschreiben.
+
+**Beispiel Oberfläche:** «Entwickle aus diesem Materialfoto eine native Oberflächen-GSM für Archicad 27. Das fotografierte Muster misst 40 × 40 cm. Berücksichtige nahtlose Texturen, Massstab, Relief und passende Cineware-Einstellungen.»
+
+Bei Revisionen die letzte funktionierende XML beifügen. Nach Abstimmung liefert ChatGPT die vollständige versionierte XML mit GDL-Skripten und Parametern bzw. Materialdefinitionen sowie gegebenenfalls Ressourcen als Download. Lokal konvertieren, bei Fehlern Protokoll zurückmelden, anschliessend in der passenden Archicad-Version laden und praktisch prüfen.
 
 ### 6. Projektgrundlagen aktuell halten
 
@@ -196,9 +237,13 @@ GitHub ist die zentrale versionierte Ablage. Nach einer Aktualisierung die neuen
 Die Anordnung der Menüs kann je nach ChatGPT-Oberfläche variieren. Offizielle Hilfe: [Projekte in ChatGPT](https://help.openai.com/de-de/articles/10169521-projects-in-chatgpt).
 
 ## Teststand
+
+### Parametrische GDL-Objekte und macOS-Konverter
+Die parametrische ROJU-Tür ist die bisherige Entwicklungsreferenz (siehe Richtlinien). Der praktische Teststand der konkreten Revision ist vor weiteren Änderungen zu klären. Der Linux-Konvertierungsweg ist prinzipiell für GDL-Objekte vorgesehen; ein vollständiger Linux-Rundlauf eines eigenen parametrischen Fenster-/Tür-/Objekt-GSM ist hier noch nicht dokumentiert.
+
 Bash-Syntax und Dateiverarbeitung unter Linux mit einem simulierten Converter getestet: XML/GSM-Richtung, Versionssuffix, vorhandene Zieldatei sichern, Fehler trotz partieller Ausgabe, bestehende Zieldatei erhalten, Grossbuchstaben bei Dateiendungen, mehrere Dateien, Leerzeichen in Pfaden und Aufräumen der temporären Ordner. macOS-Automator, AppleScript-Dialoge und echter LP_XMLConverter wurden in dieser Umgebung nicht ausgeführt. Der erste Test sollte mit einer Kopie der zuletzt funktionierenden Tür erfolgen.
 
-### Linux und Oberflächen – 11.12.2026
+### Linux-Konverter und Oberflächen-Prototyp – 11.12.2026
 Der originale AC29-Converter (Build 3000 WIN64) wurde unter Wine erfolgreich gestartet. Der AC27-Oberflächenkatalog wurde aus dem originalen GER-Bibliothekenupdate mittels Dade extrahiert, mit dem Converter entpackt und in XML überführt. Der eigene Verputz-Prototyp V0.2 wurde erfolgreich XML → GSM → XML konvertiert (Exit-Code 0). Semantischer Rundlaufvergleich, GDL-Skriptprüfung und praktischer Archicad-/Rendering-Test stehen aus. AC27-GSM-Kompatibilität des AC29-Converters ist nicht bestätigt. Originale Graphisoft-Daten und Converter werden nicht mitgeliefert. Die neuen Einsteiger-Befehlsblöcke verwenden die erprobten Converter-Aufrufe, wurden aber in dieser Fassung noch nicht als Ganzes auf einem frisch installierten Linux Mint mit Wine ausgeführt.
 
 Offizielle Quellen:
