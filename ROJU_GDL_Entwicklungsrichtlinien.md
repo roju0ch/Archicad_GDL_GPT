@@ -1,14 +1,26 @@
 # ROJU – GDL-Entwicklungsrichtlinien
-Stand: 11.12.2026 | Version 1.1 | Projekt «ArchiCAD 27 GDL erstellung»
+Stand: 11.12.2026 | Version 1.2 | Projekt «ArchiCAD 27 GDL erstellung»
 
 ## Zweck und Arbeitsweise
-Diese Datei als dauerhafte Projektgrundlage für die KI-gestützte Entwicklung eigener ArchiCAD-Bibliothekselemente verwenden. Sie ist keine installierte ChatGPT-Skill-Erweiterung und gewährt keinen Zugriff auf lokale Programme.
+Diese Datei als dauerhafte Projektgrundlage für die KI-gestützte Entwicklung eigener ArchiCAD-Bibliothekselemente und nativer Oberflächen-GSM verwenden. Sie ist keine installierte ChatGPT-Skill-Erweiterung und gewährt keinen Zugriff auf lokale Programme.
 - In Schweizer Hochdeutsch kommunizieren, Masse intern in Metern, Winkel in Grad.
 - Anforderungen zunächst besprechen; bei ausdrücklich gewünschter Diskussion Code erst nach Freigabe ändern.
 - Bei Revisionen immer die letzte tatsächlich funktionierende XML-Datei lesen. Aktuelle Basis der Tür: `ROJU_Tuer_27_v07.xml` (letzte bereitgestellte Version; praktischen Teststand abfragen, wenn nicht bekannt).
 - Vorhandene Funktionen beibehalten, Änderungen auf den vereinbarten Umfang beschränken. XML vollständig ausgeben, nicht nur Codefragmente. Versionierte Quelldateien `_v08`, `_v09` usw. verwenden.
 - Keine unnötigen externen Makros oder Abhängigkeiten. Neue Objekte erhalten eine neue MainGUID; Revisionen desselben Objekts behalten die MainGUID. Keine zwei Revisionen mit derselben MainGUID gleichzeitig laden.
 - Tatsächlich durchgeführte Prüfungen und verbleibende Unsicherheiten klar unterscheiden; keine ArchiCAD-Kompilierung oder Modellprüfung behaupten, wenn nur XML und Rechenlogik geprüft wurden.
+
+## Pflege der Projektgrundlagen
+- Die kompakte `ROJU_GDL_Projektanweisung.md` enthält Rolle, Zielsetzung und verbindliche Grundregeln. Technische Detailregeln werden in dieser Datei gepflegt; Installations- und Konvertierungsanleitungen in separaten Workflow-Dokumenten.
+- Zentrale versionierte Ablage: https://github.com/roju0ch/Archicad_GDL_GPT. In den ChatGPT-Projektdateien die jeweils gültige Fassung dieser Richtlinien hinterlegen. Änderungen am Repository aktualisieren die Projektdateien und Projekteinstellungen nicht automatisch.
+- Neue Erkenntnisse und getestete Verfahren hier oder im passenden Workflow-Dokument dokumentieren; offene Prüfungen ausdrücklich kennzeichnen. Die Projektanweisung nur bei Änderungen der Grundregeln aktualisieren.
+- Bei technischen Unklarheiten die offizielle Graphisoft-GDL-Dokumentation konsultieren. Verbesserungen vorschlagen, den vereinbarten Funktionsumfang nicht eigenmächtig verändern.
+
+## Allgemeine Parametrik und Qualitätssicherung
+- Parameterabhängigkeiten eindeutig und widerspruchsfrei gestalten. Abgeleitete Parameter gegen manuelle Eingaben sperren. Bestehende Parameterbezeichnungen, Objektidentität und Fangpunkt-IDs bei Revisionen möglichst erhalten.
+- Vor jeder Auslieferung XML-Struktur und GDL-Syntax anhand der offiziellen Dokumentation prüfen, Parameterabhängigkeiten und Grenzfälle rechnerisch kontrollieren und geometrische Widersprüche, negative Abmessungen sowie ungültige Konfigurationen ausschliessen.
+- Auswirkungen auf Grundriss, Schnitt, Ansicht, 3D und Auswertung berücksichtigen, soweit für das jeweilige Element relevant. Ausgeführte Prüfungen und Ergebnisse dokumentieren; tatsächliche GDL-Ausführung und praktische Modellprüfung nicht mit statischer Prüfung gleichsetzen.
+- Vollständige, direkt konvertierbare, versionierte XML-Dateien mit benötigten Ressourcen und direktem Downloadlink bereitstellen; keine blossen GDL-Codefragmente als Endprodukt. Originalreferenzen lokal halten und nur mit geklärten Nutzungsrechten veröffentlichen.
 
 ## Tür: Geometrie und Parametrik
 - Eigenständiges Tür-Bibliothekselement mit korrektem Tür-Subtyp und Wandöffnung. Rahmen, Mittelpfosten, Kämpfer und feste Profile als zusammenhängenden, flächenbündigen Körper ohne sichtbare Profilstösse modellieren; Flügel separat und beweglich. Aussparungen für Verglasungen geometrisch korrekt erzeugen.
